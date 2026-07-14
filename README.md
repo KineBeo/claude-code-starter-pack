@@ -1,38 +1,58 @@
 # Claude Code Starter Pack
 
-The Claude Code setup a real builder actually runs. Curated, tested, installable. No slop.
+The skills a real builder actually runs, assembled to work together. No slop.
 
 From [kaiships.ai](https://kaiships.ai) - real Claude Code agents and skills for solo builders.
 
+This is a curated combination: a small kaiships-native core plus the best community skills, picked and fitted so they work as one setup. Every third-party skill is MIT and credited in [NOTICES.md](NOTICES.md); licenses are in [licenses/](licenses/). The value is the combination, not any single file.
+
 ## What's inside
 
-| File | What it does |
-|------|--------------|
-| `CLAUDE.md` | A curated starter `CLAUDE.md` you drop into any project - sane defaults, tight structure, a no-slop working style. |
-| `model-routing.md` | A model-routing playbook - which Claude model to use for which job so you stop overpaying (route planning to the top model, execution to a cheaper one). |
-| `skills/content-ideator/` | A tested Claude Code skill that turns trending-topic research into ranked content angles. |
+**Core (kaiships)**
+- `CLAUDE.md` - a curated starter you drop into any project.
+- `model-routing.md` - route work to the right model so you stop overpaying.
+- `skills/content-ideator` - turn trending research into ranked content angles.
 
-<!-- TODO(kai): add skill B (your pick), and a real example project once chosen. -->
+**Skills** (in `skills/`)
+- Systems & planning: `brainstorming`, `writing-plans`, `verification-before-completion`
+- Testing & debugging: `test-driven-development`, `systematic-debugging`, `debugging-and-error-recovery`
+- Code quality: `code-review-and-quality`, `code-simplification`
+- Design: `ui-ux-pro-max`, `design-system`
+- Diagrams: `archify`
+- Writing & marketing: `avoid-ai-writing`, `copywriting`, `cro`, `ai-seo`
+- Project management: `ccpm`
+- Token efficiency: `caveman`
+
+**Subagents** (in `agents/`)
+- `code-reviewer`, `debugger`, `git-workflow-manager`, `technical-writer`
+
+**Recommended (not bundled):** heavier MCP servers, harnesses, and dashboards are linked in [RECOMMENDED.md](RECOMMENDED.md), with a ready MCP config in [mcp/starter.mcp.json](mcp/starter.mcp.json).
 
 ## Install
 
-Everything here is plain files. Install by copying into your project or your `~/.claude/`.
+Everything here is plain files.
 
-**CLAUDE.md** - copy to the root of a project:
+**A skill** - copy into your Claude Code skills directory:
+
+```
+cp -R skills/systematic-debugging ~/.claude/skills/systematic-debugging
+```
+
+**A subagent** - copy into your agents directory:
+
+```
+cp agents/code-reviewer.md ~/.claude/agents/code-reviewer.md
+```
+
+**CLAUDE.md** - copy to a project root and edit for your project:
 
 ```
 cp CLAUDE.md /path/to/your/project/CLAUDE.md
 ```
 
-**A skill** - copy into your Claude Code skills directory:
+**MCP servers** - see `mcp/starter.mcp.json` and `RECOMMENDED.md`.
 
-```
-cp -R skills/content-ideator ~/.claude/skills/content-ideator
-```
-
-Then in Claude Code, the skill is available as `/content-ideator`.
-
-**model-routing.md** - read it, then fold the rules you like into your own `CLAUDE.md`.
+Or take the whole `skills/` and `agents/` folders at once - they are built to run together.
 
 ## Requirements
 
@@ -41,7 +61,7 @@ Then in Claude Code, the skill is available as `/content-ideator`.
 
 ## License
 
-MIT. Use it, fork it, ship with it.
+kaiships-native files: MIT. Bundled third-party skills: each under its own MIT license, retained in `licenses/` and credited in `NOTICES.md`.
 
 ## More
 
